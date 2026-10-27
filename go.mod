@@ -3,8 +3,7 @@ module github.com/enumco/client-go
 go 1.26.2
 
 require (
-	github.com/altcha-org/altcha-lib-go/v2 v2.0.0-20260725115309-2c4fc27a7b2d
-	github.com/enumco/proto-gen-go v0.1.1
+	github.com/enumco/proto-gen-go v0.1.2
 	google.golang.org/grpc v1.71.0
 )
 
@@ -14,7 +13,6 @@ require (
 	github.com/google/gnostic-models v0.7.0 // indirect
 	github.com/kr/text v0.2.0 // indirect
 	go.yaml.in/yaml/v3 v3.0.4 // indirect
-	golang.org/x/crypto v0.54.0 // indirect
 	golang.org/x/net v0.56.0 // indirect
 	golang.org/x/sys v0.47.0 // indirect
 	golang.org/x/text v0.40.0 // indirect
