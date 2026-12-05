@@ -23,16 +23,24 @@ type ObjectStorageClient struct {
 	Policies   apiv1.ObjectStorageUserPolicyServiceClient
 }
 
+type DNSClient struct {
+	Zones      apiv1.DnsZoneServiceClient
+	RecordSets apiv1.DnsRecordSetServiceClient
+}
+
 type Client struct {
-	Organizations   apiv1.OrganizationServiceClient
-	Projects        apiv1.ProjectServiceClient
-	Regions         apiv1.RegionServiceClient
-	Users           apiv1.UserServiceClient
-	Registration    apiv1.RegistrationServiceClient
-	Kubernetes      KubernetesClient
-	Storage         ObjectStorageClient
-	DNS             apiv1.DnsServiceClient
-	ServiceAccounts apiv1.ServiceAccountServiceClient
+	Organizations     apiv1.OrganizationServiceClient
+	Projects          apiv1.ProjectServiceClient
+	Regions           apiv1.RegionServiceClient
+	AvailabilityZones apiv1.AvailabilityZoneServiceClient
+	Users             apiv1.UserServiceClient
+	Registration      apiv1.RegistrationServiceClient
+	Kubernetes        KubernetesClient
+	Storage           ObjectStorageClient
+	DNS               DNSClient
+	ServiceAccounts   apiv1.ServiceAccountServiceClient
+	ApiKeys           apiv1.ApiKeyServiceClient
+	Operations        apiv1.OperationServiceClient
 
 	conn *grpc.ClientConn
 }
@@ -48,7 +56,7 @@ func New(opts ...ClientOption) (*Client, error) {
 		o.creds = credentials.NewTLS(&tls.Config{})
 	}
 
-	dialOpts := append(slices.Clone(o.dialOpts), grpc.WithTransportCredentials(o.creds))
+	dialOpts := append(slices.Clone(o.dialOpts), grpc.WithTransportCredentials(o.creds), grpc.WithChainUnaryInterceptor(requestIDInterceptor))
 
 	conn, err := grpc.NewClient(o.addr, dialOpts...)
 	if err != nil {
@@ -56,11 +64,12 @@ func New(opts ...ClientOption) (*Client, error) {
 	}
 
 	return &Client{
-		Organizations: apiv1.NewOrganizationServiceClient(conn),
-		Projects:      apiv1.NewProjectServiceClient(conn),
-		Regions:       apiv1.NewRegionServiceClient(conn),
-		Users:         apiv1.NewUserServiceClient(conn),
-		Registration:  apiv1.NewRegistrationServiceClient(conn),
+		Organizations:     apiv1.NewOrganizationServiceClient(conn),
+		Projects:          apiv1.NewProjectServiceClient(conn),
+		Regions:           apiv1.NewRegionServiceClient(conn),
+		AvailabilityZones: apiv1.NewAvailabilityZoneServiceClient(conn),
+		Users:             apiv1.NewUserServiceClient(conn),
+		Registration:      apiv1.NewRegistrationServiceClient(conn),
 		Kubernetes: KubernetesClient{
 			Clusters: apiv1.NewKubernetesClusterServiceClient(conn),
 		},
@@ -70,8 +79,13 @@ func New(opts ...ClientOption) (*Client, error) {
 			Buckets:    apiv1.NewObjectStorageBucketServiceClient(conn),
 			Policies:   apiv1.NewObjectStorageUserPolicyServiceClient(conn),
 		},
-		DNS:             apiv1.NewDnsServiceClient(conn),
+		DNS: DNSClient{
+			Zones:      apiv1.NewDnsZoneServiceClient(conn),
+			RecordSets: apiv1.NewDnsRecordSetServiceClient(conn),
+		},
 		ServiceAccounts: apiv1.NewServiceAccountServiceClient(conn),
+		ApiKeys:         apiv1.NewApiKeyServiceClient(conn),
+		Operations:      apiv1.NewOperationServiceClient(conn),
 		conn:            conn,
 	}, nil
 }

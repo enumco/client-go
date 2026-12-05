@@ -47,14 +47,49 @@ func main() {
 | `c.Organizations` | OrganizationService |
 | `c.Projects` | ProjectService |
 | `c.Regions` | RegionService |
+| `c.AvailabilityZones` | AvailabilityZoneService |
 | `c.Users` | UserService |
 | `c.Kubernetes.Clusters` | KubernetesClusterService |
 | `c.Storage.Users` | ObjectStorageUserService |
 | `c.Storage.AccessKeys` | ObjectStorageAccessKeyService |
 | `c.Storage.Buckets` | ObjectStorageBucketService |
 | `c.Storage.Policies` | ObjectStorageUserPolicyService |
-| `c.DNS` | DnsService |
+| `c.DNS.Zones` | DnsZoneService |
+| `c.DNS.RecordSets` | DnsRecordSetService |
 | `c.ServiceAccounts` | ServiceAccountService |
+| `c.ApiKeys` | ApiKeyService |
+| `c.Operations` | OperationService |
+
+## Operations
+
+Every create, update, delete and verify returns an Operation. The change goes on after the response.
+
+```go
+resp, err := c.Storage.Buckets.CreateObjectStorageBucket(ctx, req)
+if err != nil {
+ log.Fatal(err)
+}
+
+op, err := client.WaitOperation(ctx, c.Operations, resp.GetOperation())
+if err != nil {
+ log.Fatal(err)
+}
+
+if err := client.OperationErr(op); err != nil {
+ reason, _ := client.Reason(err)
+ log.Fatal(reason)
+}
+```
+
+| Function | Description |
+|---|---|
+| `WaitOperation(ctx, c, op)` | Waits until the Operation has ended or `ctx` ends. Waits out `RATE_LIMITED`, `UNAVAILABLE` and an API it cannot reach, and gets the Operation instead on `TOO_MANY_WAITS` |
+| `Ended(op)` | Whether the Operation succeeded, failed or was cancelled |
+| `OperationErr(op)` | An `*OperationError` for a failed or cancelled Operation, else `nil` |
+| `Reason(err)` | The reason of a failed request or Operation, and its values |
+| `RetryAfterOpenOperation(ctx, c, send)` | Calls `send` again after an open Operation that blocked it has ended |
+
+Every request that takes a `request_id` gets a new one when you set none. To retry a request safely, set `request_id` yourself and send the same ID again.
 
 ## Options
 

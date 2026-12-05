@@ -3,8 +3,8 @@ buf.build/gen/go/bufbuild/protovalidate/protocolbuffers/go v1.36.11-202602092021
 github.com/cespare/xxhash/v2 v2.3.0 h1:UL815xU9SqsFlibzuggzjXhog7bL6oX9BbNZnL2UFvs=
 github.com/cespare/xxhash/v2 v2.3.0/go.mod h1:VGX0DQ3Q6kWi7AoAeZDth3/j3BFtOZR5XLFGgcrjCOs=
 github.com/creack/pty v1.1.9/go.mod h1:oKZEueFk5CKHvIhNR5MUki03XCEU+Q6VDXinZuGJ33E=
-github.com/enumco/proto-gen-go v0.1.2 h1:X1F3kyl5VcoBSLeH1CEZwQXLHwuqbCoJ5S6BJ9BuqmM=
-github.com/enumco/proto-gen-go v0.1.2/go.mod h1:YWXqeS/qshi0EFeW4IITmDMaR1nMNAP/NHvFqXIxvJs=
+github.com/enumco/proto-gen-go v0.1.3 h1:Bva8f1gCKHVOIS8vW/34eWxsKzg0XszDKl9YvH7weLQ=
+github.com/enumco/proto-gen-go v0.1.3/go.mod h1:qRKrmU5S/Q9ZG11w58bU+vP0g6wT9LmV7gAigYe2fCU=
 github.com/go-logr/logr v1.4.2 h1:6pFjapn8bFcIbiKo3XT4j/BhANplGihG6tvd+8rYgrY=
 github.com/go-logr/logr v1.4.2/go.mod h1:9T104GzyrTigFIr8wt5mBrctHMim0Nb2HLGrmQ40KvY=
 github.com/go-logr/stdr v1.2.2 h1:hSWxHoqTgW2S2qGc0LTAI563KZ5YKYRhT3MFKZMbjag=
